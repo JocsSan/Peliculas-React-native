@@ -1,0 +1,121 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<PeliculaDetail /> renders correctly on error 1`] = `
+<Text
+  style={
+    {
+      "color": "red",
+      "textAlign": "center",
+    }
+  }
+>
+  Error: 
+  No se pudo cargar la película
+</Text>
+`;
+
+exports[`<PeliculaDetail /> renders correctly while loading 1`] = `
+<ActivityIndicator
+  size="large"
+  style={
+    {
+      "alignItems": "center",
+      "flex": 1,
+      "justifyContent": "center",
+    }
+  }
+/>
+`;
+
+exports[`<PeliculaDetail /> renders correctly with movie data 1`] = `
+<RCTScrollView>
+  <View>
+    <Image
+      source={
+        {
+          "uri": "https://image.tmdb.org/t/p/w500/test.jpg",
+        }
+      }
+      style={
+        {
+          "borderRadius": 10,
+          "height": 500,
+          "width": "100%",
+        }
+      }
+    />
+    <View
+      style={
+        {
+          "padding": 10,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "fontSize": 24,
+            "fontWeight": "bold",
+            "marginBottom": 10,
+          }
+        }
+      >
+        Película de Prueba
+      </Text>
+      <Text
+        style={
+          {
+            "fontSize": 18,
+            "marginBottom": 10,
+          }
+        }
+      >
+        Puntuación: 
+        8.5
+         / 10
+      </Text>
+      <Text
+        style={
+          {
+            "fontSize": 16,
+            "marginBottom": 10,
+          }
+        }
+      >
+        Esta es una sinopsis de prueba.
+      </Text>
+      <View
+        style={
+          {
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+          }
+        }
+      >
+        <Text
+          style={
+            {
+              "fontSize": 16,
+              "marginBottom": 5,
+              "marginRight": 10,
+            }
+          }
+        >
+          Acción
+        </Text>
+        <Text
+          style={
+            {
+              "fontSize": 16,
+              "marginBottom": 5,
+              "marginRight": 10,
+            }
+          }
+        >
+          Aventura
+        </Text>
+      </View>
+    </View>
+  </View>
+</RCTScrollView>
+`;
