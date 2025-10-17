@@ -1,97 +1,88 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Aplicación de Películas con React Native
 
-# Getting Started
+Esta es una aplicación móvil desarrollada con React Native que permite explorar películas populares, buscar y ver detalles utilizando la API de [The Movie Database (TMDB)](https://www.themoviedb.org/).
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Características
 
-## Step 1: Start Metro
+- **Lista de Películas Populares**: Muestra las películas más populares del momento.
+- **Scroll Infinito**: Carga más películas automáticamente a medida que el usuario hace scroll.
+- **Búsqueda en Tiempo Real**: Un campo en la barra de navegación permite buscar películas. La búsqueda se realiza con "debounce" para optimizar las llamadas a la API.
+- **Pantalla de Detalle**: Muestra información detallada de cada película, como su sinopsis, puntuación y géneros.
+- **Pull-to-Refresh**: Permite al usuario actualizar la lista de películas deslizando hacia abajo.
+- **Manejo de Estados**: Gestiona de forma clara los estados de carga, error y listas vacías para una mejor experiencia de usuario.
+- **Testing**: Incluye ejemplos de snapshot tests para asegurar la integridad de los componentes.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tecnologías y Librerías
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Este proyecto utiliza una selección de librerías modernas para crear una experiencia de desarrollo y de usuario robusta y eficiente.
 
-```sh
-# Using npm
-npm start
+- **React Native**: Framework principal para el desarrollo de aplicaciones nativas para iOS y Android con JavaScript y React.
+- **TypeScript**: Añade tipado estático al código, lo que resulta en una mayor robustez, mantenibilidad y una mejor experiencia de desarrollo.
+- **TanStack Query (`@tanstack/react-query`)**: **La elección clave para la gestión del estado del servidor.** Se prefirió sobre Redux para esta tarea porque simplifica drásticamente la obtención de datos (`fetching`), el cacheo, la paginación y el manejo de estados de carga/error. Mantiene la lógica de la API separada de la UI y elimina la necesidad de escribir `actions`, `reducers` y `thunks` para cada llamada a la API.
+- **React Navigation (`@react-navigation/native`)**: La solución estándar para la navegación y el enrutamiento en React Native. Se utiliza `native-stack` para una navegación nativa y de alto rendimiento.
+- **AsyncStorage (`@react-native-async-storage/async-storage`)**: Proporciona un sistema de almacenamiento persistente clave-valor en el dispositivo, ideal para guardar preferencias de usuario o tokens de sesión.
+- **Jest y React Test Renderer**: Framework de testing para JavaScript. Se utiliza para escribir y ejecutar tests unitarios y de snapshot, garantizando que los componentes no cambien de forma inesperada.
 
-# OR using Yarn
-yarn start
+- **No use redux para variar y porque para este caso capaz y es sobre ingenieria de software solo llame al servidor en este ejemplo**:
+## Requisitos Previos
+
+Asegúrate de tener configurado tu entorno de desarrollo para React Native. Sigue la [guía oficial](https://reactnative.dev/docs/environment-setup) para tu sistema operativo.
+
+- Node.js (>= 20)
+- Watchman (para macOS)
+- JDK (para desarrollo en Android)
+- Xcode (para desarrollo en iOS)
+
+## Instalación y Ejecución
+
+Sigue estos pasos para poner en marcha el proyecto en tu máquina local.
+
+1.  **Clonar el repositorio**
+    ```bash
+    git clone <URL_DEL_REPOSITORIO>
+    cd prueba
+    ```
+
+2.  **Instalar dependencias**
+    ```bash
+    npm install
+    ```
+
+3.  **Configurar la Clave de API**
+    Este proyecto requiere una clave de API de The Movie Database (TMDB).
+    - Crea un archivo en la ruta `src/enviroment.ts`.
+    - Añade el siguiente contenido, reemplazando `'token'` con tu clave real:
+      ```typescript
+      // src/enviroment.ts
+      export const token = 'TU_API_KEY';
+      ```
+
+4.  **Instalar Pods (solo para iOS)**
+    ```bash
+    npx pod-install
+    ```
+
+5.  **Ejecutar la aplicación**
+
+    - **Para Android:**
+      ```bash
+      npm run android
+      ```
+    - **Para iOS:**
+      ```bash
+      npm run ios
+      ```
+
+## Testing
+
+Para ejecutar los tests y verificar que todos los componentes funcionan como se espera, utiliza el siguiente comando:
+
+```bash
+npm test
 ```
 
-## Step 2: Build and run your app
+Para actualizar los snapshots si has realizado cambios intencionales en la UI, ejecuta:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+npm test -- -u
 ```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
